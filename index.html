@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bitácora Ocean Fest 2</title>
+<meta name="claude:search" content="Guía de viaje en español para el crucero Ocean Fest 2 a bordo del Costa Serena, del 22 al 27 de diciembre de 2026. Tiene el itinerario día por día con shows y fiestas temáticas, una lista de valija para tildar, un anotador de gastos para dos viajeros y datos útiles de embarque, contactos y cobertura médica. Parecida a una bitácora o agenda de viaje.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Bitácora de a bordo: cabecera naval con banderas, cuerpo claro de papel de carta marina, un solo acento tipo boya */
+  --bg:#eaf1f1;--surface:#ffffff;--ink:#0e2a35;--muted:#4f6b75;--line:#cfdddd;
+  --accent:#d24621;--accent-ink:#ffffff;--navy:#0f3a52;--teal:#17797f;--party:#6141b0;
+  --head-bg:#0f3a52;--head-ink:#f2f8f8;--azul:#2f6fdb;--roja:#d63a3a;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;--body:"Source Sans 3",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a1b25;--surface:#10293a;--ink:#e6f1f2;--muted:#93b2ba;--line:#1e3e4f;
+  --accent:#ff7a52;--accent-ink:#1a0d08;--navy:#8cc6ea;--teal:#52c2c8;--party:#b49cf2;--head-bg:#071722;color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0a1b25;--surface:#10293a;--ink:#e6f1f2;--muted:#93b2ba;--line:#1e3e4f;
+  --accent:#ff7a52;--accent-ink:#1a0d08;--navy:#8cc6ea;--teal:#52c2c8;--party:#b49cf2;--head-bg:#071722;color-scheme:dark;}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.4;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--head-bg);color:var(--head-ink);padding:calc(18px + env(safe-area-inset-top)) 18px 20px;position:relative;overflow:hidden}
+.flags{position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,#d24621 0 28px,#f2f8f8 28px 56px,#2f6fdb 56px 84px,#f4c542 84px 112px)}
+.eyebrow{margin:6px 0 4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;font-weight:600}
+.top h1{font-size:clamp(34px,10vw,52px);font-stretch:125%;font-weight:800;line-height:.98;letter-spacing:-.01em}
+.count{margin:12px 0 0;font-size:18px;font-weight:600}
+.count b{color:#ffb59d;font-family:var(--display);font-stretch:110%;font-size:1.25em}
+.who{margin:2px 0 0;font-size:14px;opacity:.75}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px 9px;text-decoration:none;color:var(--muted);font-family:var(--display);font-stretch:100%;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;border-top:3px solid transparent}
+.tabs a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs a[aria-current="page"]{color:var(--ink);border-top-color:var(--accent)}
+.tabs a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:720px;margin:0 auto;padding:16px 16px 0}
+.tab[hidden]{display:none}
+.h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-family:var(--body);font-weight:700;margin:22px 0 8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.pul{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pul span.l{font-weight:600;margin-right:4px}
+.chipbtn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-weight:600;font-size:15px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chipbtn[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot.azul{background:var(--azul)}.dot.roja{background:var(--roja)}
+.mine{margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--surface));border-radius:0 8px 8px 0;font-weight:600}
+.daynav{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none;position:sticky;top:0;background:var(--bg);z-index:3}
+.daynav::-webkit-scrollbar{display:none}
+.daynav button{flex:0 0 auto;min-width:56px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px 8px;cursor:pointer;font:inherit;text-align:center;line-height:1.1}
+.daynav button b{display:block;font-family:var(--display);font-stretch:110%;font-size:20px}
+.daynav button small{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.daynav button.today{border-color:var(--accent)}
+.day{margin-top:22px;scroll-margin-top:84px}
+.day-h{display:flex;gap:14px;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.day-num{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:54px;line-height:.85}
+.day-t{font-family:var(--display);font-stretch:105%;font-weight:800;font-size:21px;line-height:1.1}
+.day-d{font-size:14px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.badge{display:inline-block;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-radius:4px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+.ev{list-style:none;margin:0;padding:0}
+.ev li{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.ev .tm{font-family:var(--display);font-stretch:105%;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.ev .tm i{font-style:normal;color:var(--muted);font-weight:600}
+.ev .bd{border-left:4px solid var(--line);padding-left:11px}
+.ev .k-main .bd{border-left-color:var(--accent)}.ev .k-show .bd{border-left-color:var(--teal)}
+.ev .k-party .bd{border-left-color:var(--party)}.ev .k-port .bd{border-left-color:var(--navy)}
+.ev .k-dinner .bd{border-left-color:var(--muted)}
+.ev .tt{font-weight:700}
+.ev .k-main .tt{font-family:var(--display);font-stretch:108%;font-weight:800;font-size:19px}
+.ev .pl,.ev .nt{font-size:15px;color:var(--muted)}
+.kind{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted);display:flex;gap:8px;align-items:center}
+.ev li.dim{opacity:.4}
+.foot{font-size:14px;color:var(--muted);margin:14px 0 0}
+.prog{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:8px 0 2px}
+.prog>div{height:100%;background:var(--accent);width:0;transition:width .25s}
+.grp h3{font-size:19px;font-stretch:108%;font-weight:800;margin:20px 0 6px}
+.ck{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--accent);flex:0 0 auto}
+.ck.done span{text-decoration:line-through;color:var(--muted)}
+.ck small{display:block;color:var(--muted);font-size:14px}
+form.gx{display:grid;gap:10px}
+.gx label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.gx input,.gx select{font:inherit;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.gx .row{display:grid;grid-template-columns:1fr 110px;gap:10px}
+.btn{font:inherit;font-weight:700;border:0;border-radius:8px;padding:12px 16px;background:var(--accent);color:var(--accent-ink);cursor:pointer;font-size:17px}
+.btn.ghost{background:transparent;color:var(--muted);border:1.5px solid var(--line);padding:6px 10px;font-size:14px}
+.bal{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.bal li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+.bal .big{font-family:var(--display);font-stretch:110%;font-weight:800;font-size:20px;font-variant-numeric:tabular-nums;text-align:right}
+.ex{list-style:none;margin:0;padding:0}
+.ex li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.ex .amt{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.ex small{color:var(--muted)}
+.sync{font-size:14px;color:var(--muted);margin:8px 0 0}
+.empty{color:var(--muted);padding:12px 0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0}
+.kv dt{color:var(--muted);font-weight:600}.kv dd{margin:0;font-weight:600}
+.info p{margin:6px 0}
+.info a{color:var(--navy);font-weight:700}
+</style>
+
+<header class="top">
+  <div class="flags" aria-hidden="true"></div>
+  <p class="eyebrow">Costa Serena · 22 al 27 de diciembre de 2026</p>
+  <h1>Bitácora<br>Ocean Fest 2</h1>
+  <p class="count" id="count"></p>
+  <p class="who">Marcelo y Augusto</p>
+</header>
+
+<main>
+  <section class="tab" id="t-guia" hidden>
+    <h2 class="h2" style="margin-top:18px">Mi pulsera</h2>
+    <div class="card">
+      <div class="pul" role="group" aria-label="Color de pulsera">
+        <span class="l">Me tocó:</span>
+        <button class="chipbtn" type="button" data-p="azul" aria-pressed="false"><span class="dot azul"></span>Azul</button>
+        <button class="chipbtn" type="button" data-p="roja" aria-pressed="false"><span class="dot roja"></span>Roja</button>
+        <button class="chipbtn" type="button" data-p="" aria-pressed="false">Todavía no sé</button>
+      </div>
+      <p class="foot" style="margin-top:10px">La pulsera se entrega al embarcar. Azul cena a las 20:00 y ve el show previo a las 22:15. Roja ve el show previo a las 20:30 y cena a las 22:00. Elegila y atenúo lo que no te toca.</p>
+      <div id="mine"></div>
+    </div>
+    <nav class="daynav" id="daynav" aria-label="Ir a un día"></nav>
+    <div id="days"></div>
+    <p class="foot">Los horarios con asterisco son de madrugada, ya del día siguiente. Pueden cambiar por razones operativas del barco: mirá la app Costa y al Staff de Ocean Fest.</p>
+  </section>
+
+  <section class="tab" id="t-valija" hidden>
+    <h2 class="h2" style="margin-top:18px">Mi valija</h2>
+    <div class="card">
+      <div id="progtxt" style="font-weight:700"></div>
+      <div class="prog"><div id="progbar"></div></div>
+      <p class="foot" style="margin-top:6px">Las tildes se guardan en este celular.</p>
+    </div>
+    <div id="lista"></div>
+  </section>
+
+  <section class="tab" id="t-gastos" hidden>
+    <h2 class="h2" style="margin-top:18px">Anotar un gasto</h2>
+    <form class="gx card" id="gform" autocomplete="off">
+      <label for="gasto-desc">Qué fue
+        <input id="gasto-desc" type="text" placeholder="Taxi a la terminal" required maxlength="60">
+      </label>
+      <div class="row">
+        <label for="gasto-monto">Monto
+          <input id="gasto-monto" type="text" inputmode="decimal" placeholder="0,00" required>
+        </label>
+        <label for="gasto-moneda">Moneda
+          <select id="gasto-moneda"><option value="USD">USD</option><option value="ARS">$ ARS</option><option value="UYU">$U UYU</option></select>
+        </label>
+      </div>
+      <label for="gasto-pago">Pagó
+        <select id="gasto-pago"><option value="Marcelo">Marcelo</option><option value="Augusto">Augusto</option></select>
+      </label>
+      <button class="btn" type="submit">Anotar gasto</button>
+      <p class="foot" style="margin:0">Todo se divide en partes iguales entre los dos.</p>
+    </form>
+    <p class="sync" id="sync"></p>
+    <h2 class="h2">Cómo están las cuentas</h2>
+    <div class="card"><ul class="bal" id="bal"></ul></div>
+    <h2 class="h2">Movimientos</h2>
+    <div class="card"><ul class="ex" id="exlist"></ul></div>
+  </section>
+
+  <section class="tab" id="t-datos" hidden>
+    <h2 class="h2" style="margin-top:18px">Embarque</h2>
+    <div class="card info">
+      <p><b>Terminal de Cruceros Quinquela Martín</b><br>Av. Pres. Ramón S. Castillo 13, Ciudad de Buenos Aires.</p>
+      <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Terminal+de+Cruceros+Quinquela+Martin+Buenos+Aires" target="_blank" rel="noopener">Abrir en Google Maps</a></p>
+      <dl class="kv">
+        <dt>Presentarse</dt><dd>Martes 22, de 9 a 12 h</dd>
+        <dt>Embarque</dt><dd>Desde las 13 h</dd>
+        <dt>Zarpe</dt><dd>Miércoles 23, 19 h</dd>
+        <dt>Regreso</dt><dd>Domingo 27, 8 h</dd>
+      </dl>
+      <p class="foot">Sin la tarjeta de embarque y las etiquetas de valijas impresas no se puede subir. Para la vuelta, el instructivo recomienda salir de Buenos Aires desde las 14 h.</p>
+    </div>
+
+    <h2 class="h2">A bordo</h2>
+    <div class="card info">
+      <dl class="kv">
+        <dt>Incluido</dt><dd>Comidas, bebidas (My Drinks), propinas, shows y fiestas</dd>
+        <dt>No incluido</dt><dd>WiFi, excursiones, casino, freeshop y spa</dd>
+        <dt>Cenas</dt><dd>20 h pulsera azul, 22 h pulsera roja</dd>
+        <dt>Depósito</dt><dd>USD 150 por persona, o tarjeta de crédito Visa, Mastercard o Amex (no débito). Dentro de las 24 h de embarcar</dd>
+        <dt>Tarjeta Costa</dt><dd>Personal. Es la llave del camarote y sirve para pagar</dd>
+        <dt>Celular</dt><dd>Sin señal en el barco. Desactivar datos y roaming. El wi-fi del barco es gratis para usar la app Costa</dd>
+      </dl>
+    </div>
+
+    <h2 class="h2">Contactos</h2>
+    <div class="card info">
+      <dl class="kv">
+        <dt>Ocean Fest</dt><dd>+54 9 351 664-1818<br>ventas@oceanfest.com.ar</dd>
+        <dt>A bordo</dt><dd>Staff de Ocean Fest, con remeras que dicen "Staff"</dd>
+        <dt>Assist Card</dt><dd>WhatsApp +54 9 11 2703-9665<br>América Latina +54 11 5555-1500</dd>
+      </dl>
+      <p class="foot">Cobertura médica hasta USD 60.000, del 22 al 27 de diciembre. Se pide desde la app de Assist Card, con videoconsulta, y hay que tener la autorización antes de gastar.</p>
+    </div>
+
+    <h2 class="h2">Papeles</h2>
+    <div class="card info">
+      <p>Los pasajes, el instructivo, el voucher de Assist Card y la reserva están en la carpeta de Drive del viaje.</p>
+      <p><a href="https://drive.google.com/drive/folders/1qi7mxuEEJgNifRTFY-fgHimV06Sx9DM7" target="_blank" rel="noopener">Abrir carpeta en Drive</a></p>
+      <p class="foot">El número de reserva y los DNI no están en esta página a propósito.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Secciones">
+  <a href="#guia" data-tab="guia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l3-9h12l3 9M2 20c2 0 2-1 4-1s2 1 4 1 2-1 4-1 2 1 4 1 2-1 4-1M12 8V3l4 2"/></svg>Guía</a>
+  <a href="#valija" data-tab="valija"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="7" width="14" height="14" rx="2"/><path d="M9 7V4h6v3M9 11v6M15 11v6"/></svg>Valija</a>
+  <a href="#gastos" data-tab="gastos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9c-.5-1-1.5-1.5-2.7-1.5-1.5 0-2.600.8-2.600 2 0 1.300 1.100 1.700 2.800 2.100 1.700.4 2.800.9 2.800 2.200 0 1.200-1.200 2-2.800 2-1.300 0-2.400-.6-2.900-1.700M12 6v1.500M12 16.500V18"/></svg>Gastos</a>
+  <a href="#datos" data-tab="datos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.500v.5"/></svg>Datos</a>
+</nav>
+
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+function h(tag,props){
+  var e=document.createElement(tag);
+  for(var k in (props||{})){var v=props[k];
+    if(k==="class")e.className=v;
+    else if(k.indexOf("on")===0)e.addEventListener(k.slice(2),v);
+    else if(v===true)e.setAttribute(k,"");
+    else if(v!==false&&v!=null)e.setAttribute(k,v);}
+  for(var i=2;i<arguments.length;i++){var c=arguments[i];
+    if(c==null||c===false)continue;
+    if(Array.isArray(c)){c.forEach(function(x){if(x!=null&&x!==false)e.append(x.nodeType?x:document.createTextNode(x))});}
+    else e.append(c.nodeType?c:document.createTextNode(c));}
+  return e;
+}
+var ls={
+  get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+
+/* ---------- Datos del viaje ---------- */
+var DAYS=[
+{date:"2026-12-21",num:21,dow:"Lun",title:"Viaje a Buenos Aires",place:"Córdoba a Retiro",ev:[
+  {t:"09:00",k:"info",title:"Imprimir tarjeta de embarque y etiquetas de valijas",place:"Fábrica"},
+  {t:"22:00",k:"port",title:"Sale el colectivo a Retiro",place:"Terminal de Córdoba, Betel Ejecutivo",note:"Butaca 24 Marcelo, butaca 23 Augusto"}
+]},
+{date:"2026-12-22",num:22,dow:"Mar",title:"Buenos Aires: embarque",place:"Terminal Quinquela Martín",ev:[
+  {t:"07:00",k:"port",title:"Llega el colectivo a Retiro (aprox.)"},
+  {t:"09:00",k:"port",title:"Presentarse en la terminal de cruceros",note:"De 9 a 12. La hora exacta está en la tarjeta de embarque."},
+  {t:"13:00",k:"port",title:"Inicio del embarque",note:"Las valijas llegan al camarote a la tarde. Muda de ropa en el bolso de mano."},
+  {t:"20:00",k:"dinner",title:"Cena, turno 1",place:"Restaurantes",p:"azul"},
+  {t:"20:30",k:"show",title:"Show previo: El Humor del Mudo Esperanza",place:"Teatro",p:"roja"},
+  {t:"22:00",k:"dinner",title:"Cena, turno 2",place:"Restaurantes",p:"roja"},
+  {t:"22:15",k:"show",title:"Show previo: El Humor del Mudo Esperanza",place:"Teatro",p:"azul"},
+  {t:"23:45",k:"main",title:"La Mona Jiménez",place:"Pileta central (Lido Sole)",note:"Citación 23:30. Para todos."},
+  {t:"01:30",late:1,k:"show",title:"Barrabaleando",place:"Pileta central"},
+  {t:"02:15",late:1,k:"party",title:"Fiesta de Argentina",place:"Pileta central",note:"Celeste y blanco, con DJ"}
+]},
+{date:"2026-12-23",num:23,dow:"Mié",title:"Buenos Aires: zarpe",place:"Salimos a las 19:00",ev:[
+  {t:"18:00",k:"show",title:"Sunset: Paquito Ocaño, La Colorida y Peteco Carabajal",place:"Pileta central"},
+  {t:"19:00",k:"port",title:"Zarpamos de Buenos Aires"},
+  {t:"20:00",k:"dinner",title:"Cena, turno 1",place:"Restaurantes",p:"azul"},
+  {t:"20:30",k:"show",title:"Show previo: Peteco Carabajal",place:"Teatro",p:"roja"},
+  {t:"22:00",k:"dinner",title:"Cena, turno 2",place:"Restaurantes",p:"roja"},
+  {t:"22:15",k:"show",title:"Show previo: Peteco Carabajal",place:"Teatro",p:"azul"},
+  {t:"23:45",k:"main",title:"La K'onga",place:"Teatro",p:"azul",note:"Citación 23:30. Show principal en el teatro para pulsera azul."},
+  {t:"01:30",late:1,k:"show",title:"The Monkey",place:"Pileta central"},
+  {t:"02:15",late:1,k:"party",title:"Fiesta con DJ",place:"Pileta central",note:"Dresscode libre"}
+]},
+{date:"2026-12-24",num:24,dow:"Jue",title:"Montevideo y Nochebuena",place:"En puerto de 8 a 18",ev:[
+  {t:"08:00",k:"port",title:"Llegada a Montevideo",note:"Bajada libre o excursiones. Salida a las 18:00."},
+  {t:"18:00",k:"port",title:"Salimos de Montevideo"},
+  {t:"18:00",k:"show",title:"Sunset: La K'onga",place:"Pileta central"},
+  {t:"19:30",k:"info",title:"Misa de Nochebuena",place:"Teatro"},
+  {t:"19:30",k:"info",title:"Fotos con Papá Noel",place:"Atrio, puente 3",note:"Hasta las 22:30"},
+  {t:"20:00",k:"dinner",title:"Cena, turno 1",place:"Restaurantes",p:"azul"},
+  {t:"20:30",k:"show",title:"Show previo: El Humor del Mudo Esperanza",place:"Teatro",p:"roja"},
+  {t:"22:00",k:"dinner",title:"Cena, turno 2",place:"Restaurantes",p:"roja"},
+  {t:"22:15",k:"show",title:"Show previo: El Humor del Mudo Esperanza",place:"Teatro",p:"azul"},
+  {t:"01:30",late:1,k:"show",title:"Paquito Ocaño y Peteco Carabajal",place:"Pileta central"},
+  {t:"02:15",late:1,k:"party",title:"Noche de Blanco",place:"Pileta central",note:"Vestimenta blanca, con DJ"}
+]},
+{date:"2026-12-25",num:25,dow:"Vie",title:"Navidad en alta mar",place:"Día de navegación",ev:[
+  {t:"12:00",k:"info",title:"Misa de Navidad",place:"Teatro",note:"Hasta las 13:00"},
+  {t:"18:00",k:"show",title:"Sunset: The Monkey y Barrabaleando",place:"Pileta central"},
+  {t:"20:00",k:"dinner",title:"Cena, turno 1",place:"Restaurantes",p:"azul"},
+  {t:"20:30",k:"show",title:"Show previo: Peteco Carabajal",place:"Teatro",p:"roja"},
+  {t:"22:00",k:"dinner",title:"Cena, turno 2",place:"Restaurantes",p:"roja"},
+  {t:"22:15",k:"show",title:"Show previo: Peteco Carabajal",place:"Teatro",p:"azul"},
+  {t:"23:45",k:"main",title:"La K'onga",place:"Teatro",p:"roja",note:"Citación 23:30. Show principal en el teatro para pulsera roja."},
+  {t:"01:30",late:1,k:"show",title:"Paquito Ocaño y La Colorida",place:"Pileta central"},
+  {t:"02:15",late:1,k:"party",title:"Fiesta Hawaiana",place:"Pileta central",note:"Temática hawaiana, con DJ"}
+]},
+{date:"2026-12-26",num:26,dow:"Sáb",title:"Punta del Este",place:"En puerto de 8 a 16",ev:[
+  {t:"08:00",k:"port",title:"Llegada a Punta del Este",note:"Bajada libre o excursiones."},
+  {t:"16:00",k:"port",title:"Zarpamos de Punta del Este"},
+  {t:"18:00",k:"show",title:"Gran Sunset con todos los artistas",place:"Pileta central",note:"Hasta las 20:00"},
+  {t:"20:00",k:"dinner",title:"Cena, turno 1",place:"Restaurantes",p:"azul"},
+  {t:"22:00",k:"dinner",title:"Cena, turno 2",place:"Restaurantes",p:"roja"},
+  {t:"23:45",k:"main",title:"La K'onga",place:"Pileta central",note:"Citación 23:30. Para todos."},
+  {t:"01:30",late:1,k:"party",title:"Fiesta Elegante",place:"Pileta central",note:"Tu mejor outfit de noche. Hasta las 03:30."}
+]},
+{date:"2026-12-27",num:27,dow:"Dom",title:"Buenos Aires: desembarque",place:"Llegamos a las 8:00",ev:[
+  {t:"08:00",k:"port",title:"Llegada y desembarque",place:"Terminal Quinquela Martín"},
+  {t:"14:00",k:"info",title:"Hora recomendada para salir a Córdoba",note:"El instructivo sugiere pasajes de vuelta desde las 14:00."}
+]}
+];
+var KIND={main:"Show principal",show:"Show",party:"Fiesta",dinner:"Cena",port:"Puerto y traslado",info:"Actividad"};
+
+var LISTA=[
+{g:"Antes de salir",items:[
+ ["print","Imprimir tarjeta de embarque y etiquetas de valijas","Lunes 9:00 en la fábrica. Sin esto no se sube."],
+ ["dni","DNI último ejemplar, los dos","El DNI en trámite no sirve."],
+ ["bus","Pasajes de colectivo, ida y vuelta"],
+ ["appcosta","App Costa instalada y con sesión iniciada","Apellido y número de reserva. A bordo no hay señal para bajarla."],
+ ["appassist","App Assist Card instalada","Se busca la cobertura con el DNI."],
+ ["banco","Avisar al banco que usás la tarjeta en el exterior"]
+]},
+{g:"Mochila de embarque",items:[
+ ["mo-doc","Documentos: DNI, tarjeta de embarque, etiquetas y voucher de Assist Card","Van en la mochila, nunca en la valija."],
+ ["mo-meds","Pastillas para el mareo y medicamentos con receta","Que no queden en la valija, que puede tardar en llegar."],
+ ["mo-cel","Celular, cargador y power bank"],
+ ["mo-plata","Tarjeta de crédito y dólares"],
+ ["mo-muda","Muda de ropa cómoda, malla y toalla chica","Para usar la pileta mientras llega la valija al camarote."],
+ ["mo-sol","Protector solar, anteojos y gorra"],
+ ["mo-abrigo","Rompevientos liviano"],
+ ["mo-higiene","Cepillo de dientes y lo básico de higiene"]
+]},
+{g:"Plata",items:[
+ ["usd","Dólares para el depósito","USD 150 por persona, o tarjeta de crédito (no débito)."],
+ ["puertos","Efectivo en USD o pesos uruguayos","Para Montevideo y Punta del Este."]
+]},
+{g:"Para el día",items:[
+ ["verano","Ropa de verano"],
+ ["malla","Malla y ojotas"],
+ ["sol","Protector solar, anteojos de sol y gorra"],
+ ["calzado","Calzado cómodo para caminar en los puertos"],
+ ["rompe","Rompevientos para la noche en cubierta"],
+ ["abrigo","Abrigo liviano para las zonas con aire acondicionado"]
+]},
+{g:"Para las fiestas",items:[
+ ["f22","Mar 22: celeste y blanco"],
+ ["f23","Mié 23: algo cómodo, dresscode libre"],
+ ["f24","Jue 24: ropa blanca","Noche de Blanco y Nochebuena."],
+ ["f25","Vie 25: algo hawaiano"],
+ ["f26","Sáb 26: outfit elegante"],
+ ["baile","Calzado cómodo para bailar toda la noche"]
+]},
+{g:"Cosas útiles",items:[
+ ["adapt","Adaptador de enchufe, patas redondas"],
+ ["carg","Cargadores y power bank"],
+ ["meds","Medicamentos habituales con receta"],
+ ["resaca","Pastillas para la resaca"],
+ ["champu","Shampoo y acondicionador","A bordo hay gel de ducha, toallas y secador."],
+ ["muda","Muda de ropa cómoda en el bolso de mano","Las valijas llegan al camarote a la tarde."],
+ ["datos","Desactivar datos móviles y roaming al embarcar"]
+]},
+{g:"No llevar",items:[
+ ["nocomida","Nada de comida ni bebida (salvo alimentos para niños)"],
+ ["noplancha","Sin plancha, planchita ni secador","El secador lo ofrece el barco."]
+]}
+];
+
+/* ---------- Pestañas ---------- */
+var TABS=["guia","valija","gastos","datos"];
+function route(){
+  var name=(location.hash||"").replace("#","");
+  if(TABS.indexOf(name)<0)name="guia";
+  TABS.forEach(function(t){$("#t-"+t).hidden=(t!==name)});
+  document.querySelectorAll(".tabs a").forEach(function(a){
+    if(a.dataset.tab===name)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+
+/* ---------- Cuenta regresiva ---------- */
+function iso(d){var m=d.getMonth()+1,x=d.getDate();return d.getFullYear()+"-"+(m<10?"0":"")+m+"-"+(x<10?"0":"")+x}
+var todayISO=iso(new Date());
+function count(){
+  var el=$("#count"),a=new Date(2026,11,22),b=new Date();
+  var days=Math.round((a-new Date(b.getFullYear(),b.getMonth(),b.getDate()))/864e5);
+  if(days>1)el.append("Faltan ",h("b",null,String(days))," días para embarcar");
+  else if(days===1)el.append("Mañana ",h("b",null,"embarcan"));
+  else if(days===0)el.append(h("b",null,"Hoy embarcan"));
+  else if(todayISO<="2026-12-27")el.append(h("b",null,"A bordo"));
+  else el.append("Viaje terminado");
+}
+
+/* ---------- Guía ---------- */
+var pul=ls.get("of2.pul","");
+function renderGuide(){
+  var root=$("#days"),nav=$("#daynav");
+  root.textContent="";nav.textContent="";
+  DAYS.forEach(function(d){
+    var isToday=d.date===todayISO;
+    nav.append(h("button",{type:"button",class:isToday?"today":"",onclick:function(){
+      var s=$("#dia-"+d.num);if(s)s.scrollIntoView({behavior:"smooth",block:"start"});}},
+      h("small",null,d.dow),h("b",null,String(d.num))));
+    var ul=h("ul",{class:"ev"},d.ev.map(function(e){
+      var cls="k-"+e.k+((e.p&&pul&&e.p!==pul)?" dim":"");
+      return h("li",{class:cls},
+        h("div",{class:"tm"},e.t,e.late?h("i",null,"*"):null),
+        h("div",{class:"bd"},
+          h("div",{class:"kind"},KIND[e.k],e.p?h("span",{style:"display:inline-flex;gap:5px;align-items:center"},h("span",{class:"dot "+e.p}),"pulsera "+e.p):null),
+          h("div",{class:"tt"},e.title),
+          e.place?h("div",{class:"pl"},e.place):null,
+          e.note?h("div",{class:"nt"},e.note):null));
+    }));
+    root.append(h("section",{class:"day",id:"dia-"+d.num},
+      h("header",{class:"day-h"},
+        h("div",{class:"day-num"},String(d.num)),
+        h("div",null,
+          h("div",{class:"day-d"},d.dow+" · dic",isToday?h("span",{class:"badge"},"Hoy"):null),
+          h("div",{class:"day-t"},d.title),
+          h("div",{class:"pl",style:"color:var(--muted);font-size:15px"},d.place))),
+      ul));
+  });
+  document.querySelectorAll(".pul .chipbtn").forEach(function(b){
+    b.setAttribute("aria-pressed",String(b.dataset.p===pul));});
+  var m=$("#mine");m.textContent="";
+  if(pul==="azul")m.append(h("div",{class:"mine"},"Tu show principal en el teatro: La K'onga, miércoles 23 a las 23:45."));
+  if(pul==="roja")m.append(h("div",{class:"mine"},"Tu show principal en el teatro: La K'onga, viernes 25 a las 23:45."));
+}
+document.querySelectorAll(".pul .chipbtn").forEach(function(b){
+  b.addEventListener("click",function(){pul=b.dataset.p;ls.set("of2.pul",pul);renderGuide();});
+});
+
+/* ---------- Valija ---------- */
+var checks=ls.get("of2.checks",{});
+function renderList(){
+  var root=$("#lista");root.textContent="";
+  var total=0,done=0;
+  LISTA.forEach(function(g){
+    var box=h("div",null);
+    g.items.forEach(function(it){
+      total++;var on=!!checks[it[0]];if(on)done++;
+      var cb=h("input",{type:"checkbox",id:"ck-"+it[0],checked:on});
+      cb.addEventListener("change",function(){
+        if(cb.checked)checks[it[0]]=1;else delete checks[it[0]];
+        ls.set("of2.checks",checks);renderList();});
+      box.append(h("label",{class:"ck"+(on?" done":""),for:"ck-"+it[0]},cb,
+        h("span",null,it[1],it[2]?h("small",null,it[2]):null)));
+    });
+    root.append(h("div",{class:"grp"},h("h3",null,g.g),h("div",{class:"card",style:"padding:2px 14px"},box)));
+  });
+  $("#progtxt").textContent=done+" de "+total+" listos";
+  $("#progbar").style.width=Math.round(done/total*100)+"%";
+}
+
+/* ---------- Gastos ---------- */
+var SYM={USD:"USD ",ARS:"$ ",UYU:"$U "};
+var fmt=new Intl.NumberFormat("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2});
+var local=ls.get("of2.exp",[]);
+var shared=[],mode="local",dbRef=null;
+function current(){return mode==="shared"?shared:local}
+function setMode(m){
+  mode=m;
+  $("#sync").textContent=m==="shared"
+    ?"Compartido: lo que anote uno lo ve el otro, si los dos tienen acceso a esta página."
+    :"Por ahora los gastos se guardan solo en este celular.";
+}
+function renderExp(){
+  var list=current().slice().sort(function(a,b){return b.ts-a.ts});
+  var bal=$("#bal");bal.textContent="";
+  var cur={};
+  list.forEach(function(e){
+    var c=cur[e.cur]||(cur[e.cur]={M:0,A:0});
+    if(e.who==="Marcelo")c.M+=e.amount;else c.A+=e.amount;});
+  var keys=Object.keys(cur);
+  if(!keys.length)bal.append(h("li",null,h("span",{style:"color:var(--muted)"},"Todavía no hay gastos anotados.")));
+  keys.forEach(function(k){
+    var c=cur[k],tot=c.M+c.A,net=c.M-tot/2,txt;
+    if(Math.abs(net)<0.005)txt="Están a mano";
+    else if(net>0)txt="Augusto le debe a Marcelo "+SYM[k]+fmt.format(net);
+    else txt="Marcelo le debe a Augusto "+SYM[k]+fmt.format(-net);
+    bal.append(h("li",null,
+      h("span",null,"Total "+SYM[k]+fmt.format(tot)),
+      h("span",{class:"big"},txt)));
+  });
+  var ul=$("#exlist");ul.textContent="";
+  if(!list.length)ul.append(h("li",{class:"empty"},"Sin movimientos."));
+  list.forEach(function(e){
+    var d=new Date(e.ts),p=function(n){return n<10?"0"+n:n};
+    var del=h("button",{type:"button",class:"btn ghost"},"Borrar");
+    var armed=false;
+    del.addEventListener("click",function(){
+      if(!armed){armed=true;del.textContent="¿Seguro?";setTimeout(function(){armed=false;del.textContent="Borrar"},3000);return;}
+      removeExp(e.id);});
+    ul.append(h("li",null,
+      h("div",null,h("div",{style:"font-weight:700"},e.desc),
+        h("small",null,"Pagó "+e.who+" · "+p(d.getDate())+"/"+p(d.getMonth()+1)+" "+p(d.getHours())+":"+p(d.getMinutes()))),
+      h("div",{class:"amt"},SYM[e.cur]+fmt.format(e.amount)),
+      h("div",null),h("div",{style:"text-align:right"},del)));
+  });
+}
+function addExp(rec){
+  if(mode==="shared"&&dbRef){
+    dbRef.doc("expenses/"+rec.id).set(rec).catch(function(){local.push(rec);ls.set("of2.exp",local);setMode("local");renderExp();});
+  }else{local.push(rec);ls.set("of2.exp",local);renderExp();}
+}
+function removeExp(id){
+  if(mode==="shared"&&dbRef){dbRef.doc("expenses/"+id).delete().catch(function(){});}
+  else{local=local.filter(function(e){return e.id!==id});ls.set("of2.exp",local);renderExp();}
+}
+$("#gform").addEventListener("submit",function(ev){
+  ev.preventDefault();
+  var desc=$("#gasto-desc").value.trim();
+  var amount=parseFloat($("#gasto-monto").value.replace(/\./g,"").replace(",","."));
+  if(!desc||!isFinite(amount)||amount<=0){$("#gasto-monto").focus();return;}
+  addExp({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),desc:desc,amount:Math.round(amount*100)/100,
+    cur:$("#gasto-moneda").value,who:$("#gasto-pago").value,ts:Date.now()});
+  $("#gasto-desc").value="";$("#gasto-monto").value="";$("#gasto-desc").focus();
+});
+(async function(){
+  var db=null;
+  try{db=await (self.claude&&self.claude.use?self.claude.use("db"):null);}catch(e){db=null;}
+  if(!db)return;
+  dbRef=db;
+  db.collection("expenses").onSnapshot(function(snap){
+    shared=snap.docs.map(function(d){return d.data()}).filter(function(x){return x&&x.id});
+    var cached=snap.metadata&&snap.metadata.fromCache;
+    setMode("shared");
+    if(!cached&&local.length){
+      var have={};shared.forEach(function(e){have[e.id]=1});
+      local.forEach(function(e){if(!have[e.id])db.doc("expenses/"+e.id).set(e).catch(function(){});});
+      local=[];ls.set("of2.exp",local);
+    }
+    renderExp();
+  },function(){});
+})();
+
+/* ---------- Arranque ---------- */
+count();renderGuide();renderList();setMode("local");renderExp();route();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
