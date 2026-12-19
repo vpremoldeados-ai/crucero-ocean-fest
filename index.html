@@ -107,6 +107,11 @@ form.gx{display:grid;gap:10px}
 .kv dt{color:var(--muted);font-weight:600}.kv dd{margin:0;font-weight:600}
 .info p{margin:6px 0}
 .info a{color:var(--navy);font-weight:700}
+.edrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.edrow.addrow{border-bottom:0;padding-top:10px}
+.edin{font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.edin.gname{font-family:var(--display);font-stretch:108%;font-weight:800;font-size:18px}
+.edrow .btn{padding:10px 14px;font-size:15px}
 </style>
 
 <header class="top">
@@ -140,7 +145,8 @@ form.gx{display:grid;gap:10px}
     <div class="card">
       <div id="progtxt" style="font-weight:700"></div>
       <div class="prog"><div id="progbar"></div></div>
-      <p class="foot" style="margin-top:6px">Las tildes se guardan en este celular.</p>
+      <div class="pul" style="margin-top:10px"><button class="chipbtn" type="button" id="edtoggle" aria-pressed="false">Editar lista</button></div>
+      <p class="foot" style="margin-top:8px">Tocá "Editar lista" para cambiar textos, borrar o agregar cosas y grupos. Las tildes y los cambios se guardan en este celular.</p>
     </div>
     <div id="lista"></div>
   </section>
@@ -315,60 +321,6 @@ var DAYS=[
 ];
 var KIND={main:"Show principal",show:"Show",party:"Fiesta",dinner:"Cena",port:"Puerto y traslado",info:"Actividad"};
 
-var LISTA=[
-{g:"Antes de salir",items:[
- ["print","Imprimir tarjeta de embarque y etiquetas de valijas","Lunes 9:00 en la fábrica. Sin esto no se sube."],
- ["dni","DNI último ejemplar, los dos","El DNI en trámite no sirve."],
- ["bus","Pasajes de colectivo, ida y vuelta"],
- ["appcosta","App Costa instalada y con sesión iniciada","Apellido y número de reserva. A bordo no hay señal para bajarla."],
- ["appassist","App Assist Card instalada","Se busca la cobertura con el DNI."],
- ["banco","Avisar al banco que usás la tarjeta en el exterior"]
-]},
-{g:"Mochila de embarque",items:[
- ["mo-doc","Documentos: DNI, tarjeta de embarque, etiquetas y voucher de Assist Card","Van en la mochila, nunca en la valija."],
- ["mo-meds","Pastillas para el mareo y medicamentos con receta","Que no queden en la valija, que puede tardar en llegar."],
- ["mo-cel","Celular, cargador y power bank"],
- ["mo-plata","Tarjeta de crédito y dólares"],
- ["mo-muda","Muda de ropa cómoda, malla y toalla chica","Para usar la pileta mientras llega la valija al camarote."],
- ["mo-sol","Protector solar, anteojos y gorra"],
- ["mo-abrigo","Rompevientos liviano"],
- ["mo-higiene","Cepillo de dientes y lo básico de higiene"]
-]},
-{g:"Plata",items:[
- ["usd","Dólares para el depósito","USD 150 por persona, o tarjeta de crédito (no débito)."],
- ["puertos","Efectivo en USD o pesos uruguayos","Para Montevideo y Punta del Este."]
-]},
-{g:"Para el día",items:[
- ["verano","Ropa de verano"],
- ["malla","Malla y ojotas"],
- ["sol","Protector solar, anteojos de sol y gorra"],
- ["calzado","Calzado cómodo para caminar en los puertos"],
- ["rompe","Rompevientos para la noche en cubierta"],
- ["abrigo","Abrigo liviano para las zonas con aire acondicionado"]
-]},
-{g:"Para las fiestas",items:[
- ["f22","Mar 22: celeste y blanco"],
- ["f23","Mié 23: algo cómodo, dresscode libre"],
- ["f24","Jue 24: ropa blanca","Noche de Blanco y Nochebuena."],
- ["f25","Vie 25: algo hawaiano"],
- ["f26","Sáb 26: outfit elegante"],
- ["baile","Calzado cómodo para bailar toda la noche"]
-]},
-{g:"Cosas útiles",items:[
- ["adapt","Adaptador de enchufe, patas redondas"],
- ["carg","Cargadores y power bank"],
- ["meds","Medicamentos habituales con receta"],
- ["resaca","Pastillas para la resaca"],
- ["champu","Shampoo y acondicionador","A bordo hay gel de ducha, toallas y secador."],
- ["muda","Muda de ropa cómoda en el bolso de mano","Las valijas llegan al camarote a la tarde."],
- ["datos","Desactivar datos móviles y roaming al embarcar"]
-]},
-{g:"No llevar",items:[
- ["nocomida","Nada de comida ni bebida (salvo alimentos para niños)"],
- ["noplancha","Sin plancha, planchita ni secador","El secador lo ofrece el barco."]
-]}
-];
-
 /* ---------- Pestañas ---------- */
 var TABS=["guia","valija","gastos","datos"];
 function route(){
@@ -434,26 +386,174 @@ document.querySelectorAll(".pul .chipbtn").forEach(function(b){
 });
 
 /* ---------- Valija ---------- */
-var checks=ls.get("of2.checks",{});
+var DEFAULT=[
+{g:"Antes de salir",items:[
+ ["print","Imprimir tarjeta de embarque y etiquetas de valijas","Lunes 9:00 en la fábrica. Sin esto no se sube."],
+ ["dni","DNI último ejemplar, los dos","El DNI en trámite no sirve."],
+ ["bus","Pasajes de colectivo, ida y vuelta"],
+ ["fotodoc","Foto de documentos y pasajes en el celular","Por si falla el papel."],
+ ["copia","Dejar copia de los documentos a un familiar"],
+ ["appcosta","App Costa instalada y con sesión iniciada","Apellido y número de reserva. A bordo no hay señal para bajarla."],
+ ["appassist","App Assist Card instalada","Se busca la cobertura con el DNI."],
+ ["banco","Avisar al banco que usás la tarjeta en el exterior"],
+ ["traslado","Resolver cómo ir de Retiro a la terminal de cruceros","Llegan a las 7 y se presentan de 9 a 12."],
+ ["fabrica","Dejar a Gustavo y Sofía los pendientes de la fábrica"],
+ ["casa","Cerrar la casa y avisar a alguien de confianza"],
+ ["offline","Cargar celular y power bank, y bajar música y series sin conexión","A bordo no hay señal."]
+]},
+{g:"Mochila de embarque",items:[
+ ["mo-doc","Documentos: DNI, tarjeta de embarque, etiquetas y voucher de Assist Card","Van en la mochila, nunca en la valija."],
+ ["mo-meds","Pastillas para el mareo y medicamentos con receta","Que no queden en la valija, que puede tardar en llegar."],
+ ["mo-cel","Celular, cargador y power bank"],
+ ["mo-plata","Tarjeta de crédito y dólares"],
+ ["mo-muda","Muda de ropa cómoda, malla y toalla chica","Para usar la pileta mientras llega la valija al camarote."],
+ ["mo-sol","Protector solar, anteojos y gorra"],
+ ["mo-abrigo","Rompevientos liviano"],
+ ["mo-higiene","Cepillo de dientes y lo básico de higiene"],
+ ["mo-aud","Auriculares"]
+]},
+{g:"Plata",items:[
+ ["usd","Dólares para el depósito","USD 150 por persona, o tarjeta de crédito (no débito)."],
+ ["tarjeta","Tarjeta de crédito Visa, Mastercard o Amex","Para asociar a la Tarjeta Costa. No sirven débito ni prepagas."],
+ ["puertos","Efectivo en USD o pesos uruguayos","Para Montevideo y Punta del Este."],
+ ["billetera","Billetera con lo justo"]
+]},
+{g:"Ropa de día",items:[
+ ["verano","Remeras y musculosas, una por día y alguna de más"],
+ ["bermudas","Bermudas o ropa liviana"],
+ ["malla","Dos mallas, para poder alternar"],
+ ["ojotas","Ojotas"],
+ ["zapatillas","Zapatillas cómodas para caminar en los puertos"],
+ ["interior","Ropa interior y medias para 6 días"],
+ ["pijama","Pijama"],
+ ["sol","Gorra o sombrero y anteojos de sol"],
+ ["rompe","Rompevientos para la noche en cubierta"],
+ ["abrigo","Abrigo liviano para las zonas con aire acondicionado"],
+ ["gym","Ropa de gimnasio, si pensás usarlo"]
+]},
+{g:"Fiestas y noches",items:[
+ ["f22","Mar 22: celeste y blanco"],
+ ["f23","Mié 23: algo cómodo, dresscode libre"],
+ ["f24","Jue 24: ropa blanca","Noche de Blanco y Nochebuena."],
+ ["f25","Vie 25: algo hawaiano"],
+ ["f26","Sáb 26: outfit elegante"],
+ ["baile","Calzado cómodo para bailar toda la noche"],
+ ["zsalir","Zapatos de salir para la noche elegante"],
+ ["acces","Cinturón, reloj y accesorios"],
+ ["perfume","Perfume"]
+]},
+{g:"Higiene y cuidado",items:[
+ ["cepillo","Cepillo y pasta de dientes"],
+ ["desod","Desodorante"],
+ ["afeit","Afeitadora"],
+ ["champu","Shampoo y acondicionador","A bordo hay gel de ducha, toallas y secador."],
+ ["protector","Protector solar"],
+ ["aftersun","Crema hidratante o after sun"],
+ ["repelente","Repelente, para los puertos"],
+ ["labial","Protector labial"],
+ ["peine","Peine o cepillo"],
+ ["toallitas","Toallitas húmedas y pañuelos descartables"]
+]},
+{g:"Salud",items:[
+ ["mareo","Pastillas para el mareo"],
+ ["resaca","Pastillas para la resaca"],
+ ["meds","Medicamentos habituales con receta"],
+ ["analg","Analgésico para el dolor de cabeza"],
+ ["antidiar","Algo para el malestar de estómago"],
+ ["antialer","Antialérgico"],
+ ["curitas","Curitas"],
+ ["sales","Sales de rehidratación"]
+]},
+{g:"Electrónica",items:[
+ ["carg","Cargadores y power bank"],
+ ["adapt","Adaptador de enchufe, patas redondas"],
+ ["cable","Cable de carga extra"],
+ ["auric","Auriculares"],
+ ["funda","Funda impermeable para el celular, para la pileta"],
+ ["camara","Cámara, si la llevan"],
+ ["datos","Desactivar datos móviles y roaming al embarcar"]
+]},
+{g:"Varios",items:[
+ ["bolso","Bolso liviano para las excursiones"],
+ ["sucia","Bolsa para la ropa sucia"],
+ ["bolsitas","Bolsitas plásticas"],
+ ["candado","Candado para la valija"],
+ ["lapicera","Lapicera, por si hay formularios"],
+ ["mate","Mate y termo vacíos","Consultar antes si se pueden llevar."],
+ ["consulta","Consultar a Ocean Fest: yerba, juguito en polvo y hielo para el tereré","+54 9 351 664-1818"]
+]},
+{g:"No llevar",items:[
+ ["nocomida","Nada de comida ni bebida (salvo alimentos para niños)"],
+ ["noplancha","Sin plancha, planchita ni secador","El secador lo ofrece el barco."]
+]}
+];
+function seed(){
+  var old=ls.get("of2.checks",{});
+  return DEFAULT.map(function(g,gi){
+    return {id:"g"+gi,g:g.g,items:g.items.map(function(it){return {id:it[0],t:it[1],n:it[2]||"",d:!!old[it[0]]}})};
+  });
+}
+var lista=ls.get("of2.lista2",null)||seed();
+var editing=false,focusId=null;
+function save(){ls.set("of2.lista2",lista)}
+function uid(){return "x"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function twoStep(btn,label,action){
+  var armed=false;
+  btn.addEventListener("click",function(){
+    if(!armed){armed=true;btn.textContent="¿Seguro?";setTimeout(function(){armed=false;btn.textContent=label},3000);return;}
+    action();
+  });
+}
 function renderList(){
   var root=$("#lista");root.textContent="";
   var total=0,done=0;
-  LISTA.forEach(function(g){
+  lista.forEach(function(g){
+    g.items.forEach(function(it){total++;if(it.d)done++});
     var box=h("div",null);
     g.items.forEach(function(it){
-      total++;var on=!!checks[it[0]];if(on)done++;
-      var cb=h("input",{type:"checkbox",id:"ck-"+it[0],checked:on});
-      cb.addEventListener("change",function(){
-        if(cb.checked)checks[it[0]]=1;else delete checks[it[0]];
-        ls.set("of2.checks",checks);renderList();});
-      box.append(h("label",{class:"ck"+(on?" done":""),for:"ck-"+it[0]},cb,
-        h("span",null,it[1],it[2]?h("small",null,it[2]):null)));
+      if(editing){
+        var inp=h("input",{type:"text",id:"ed-"+it.id,value:it.t,maxlength:"120",class:"edin","aria-label":"Texto del ítem"});
+        inp.addEventListener("change",function(){var v=inp.value.trim();if(v){it.t=v;save();}renderList();});
+        box.append(h("div",{class:"edrow"},inp,
+          h("button",{type:"button",class:"btn ghost",onclick:function(){g.items=g.items.filter(function(x){return x!==it});save();renderList();}},"Borrar")));
+      }else{
+        var cb=h("input",{type:"checkbox",id:"ck-"+it.id,checked:it.d});
+        cb.addEventListener("change",function(){it.d=cb.checked;save();renderList();});
+        box.append(h("label",{class:"ck"+(it.d?" done":""),for:"ck-"+it.id},cb,
+          h("span",null,it.t,it.n?h("small",null,it.n):null)));
+      }
     });
-    root.append(h("div",{class:"grp"},h("h3",null,g.g),h("div",{class:"card",style:"padding:2px 14px"},box)));
+    var add=h("input",{type:"text",id:"add-"+g.id,placeholder:"Agregar a "+g.g.toLowerCase(),maxlength:"120",class:"edin","aria-label":"Agregar ítem a "+g.g});
+    var doAdd=function(){var v=add.value.trim();if(!v)return;g.items.push({id:uid(),t:v,n:"",d:false});save();focusId="add-"+g.id;renderList();};
+    add.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();doAdd();}});
+    box.append(h("div",{class:"edrow addrow"},add,h("button",{type:"button",class:"btn",onclick:doAdd},"Agregar")));
+    var head;
+    if(editing){
+      var gn=h("input",{type:"text",id:"gn-"+g.id,value:g.g,maxlength:"60",class:"edin gname","aria-label":"Nombre del grupo"});
+      gn.addEventListener("change",function(){var v=gn.value.trim();if(v){g.g=v;save();}renderList();});
+      var dg=h("button",{type:"button",class:"btn ghost"},"Borrar grupo");
+      twoStep(dg,"Borrar grupo",function(){lista=lista.filter(function(x){return x!==g});save();renderList();});
+      head=h("div",{class:"edrow",style:"margin-top:20px"},gn,dg);
+    }else head=h("h3",null,g.g);
+    root.append(h("div",{class:"grp"},head,h("div",{class:"card",style:"padding:2px 14px"},box)));
   });
+  if(editing){
+    var ng=h("input",{type:"text",id:"newgroup",placeholder:"Nuevo grupo, por ejemplo Regalos",maxlength:"60",class:"edin","aria-label":"Nombre del nuevo grupo"});
+    var addG=function(){var v=ng.value.trim();if(!v)return;lista.push({id:"g"+uid(),g:v,items:[]});save();focusId="newgroup";renderList();};
+    ng.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();addG();}});
+    var rs=h("button",{type:"button",class:"btn ghost"},"Volver a la lista original");
+    twoStep(rs,"Volver a la lista original",function(){lista=seed();save();renderList();});
+    root.append(h("div",{class:"grp"},h("h3",null,"Más opciones"),
+      h("div",{class:"card",style:"display:grid;gap:12px"},
+        h("div",{class:"edrow"},ng,h("button",{type:"button",class:"btn",onclick:addG},"Agregar grupo")),
+        h("div",null,rs,h("p",{class:"foot",style:"margin:8px 0 0"},"Borra tus cambios y deja la lista como la armé yo, sin tildes.")))));
+  }
   $("#progtxt").textContent=done+" de "+total+" listos";
-  $("#progbar").style.width=Math.round(done/total*100)+"%";
+  $("#progbar").style.width=Math.round(done/(total||1)*100)+"%";
+  var bt=$("#edtoggle");bt.textContent=editing?"Listo":"Editar lista";bt.setAttribute("aria-pressed",String(editing));
+  if(focusId){var f=document.getElementById(focusId);if(f)f.focus();focusId=null;}
 }
+$("#edtoggle").addEventListener("click",function(){editing=!editing;renderList();});
 
 /* ---------- Gastos ---------- */
 var SYM={USD:"USD ",ARS:"$ ",UYU:"$U "};
